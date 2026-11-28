@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BASALTE · Maison de parfum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">BASALTE<small>MAISON DE PARFUM</small></div>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#journal">Journal</a>
+      <button id="bag" class="bag">Bag <span>0</span></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">MAISON DE PARFUM · COLLECTION N°1</p>
+    <h1>The <em>night</em> collection</h1>
+    <p class="sub">Five extraits de parfum, 100 ml, made in small batches.</p>
+    <a class="cta" href="#collection">Select a perfume</a>
+  </section>
+
+  <section id="collection" class="collection">
+    <div class="picker" id="picker"></div>
+    <article class="detail">
+      <p class="eyebrow" id="notes-label"></p>
+      <h2 id="name"></h2>
+      <p id="desc"></p>
+      <p class="price" id="price"></p>
+      <button id="add" class="cta">Add to bag</button>
+    </article>
+  </section>
+
+  <section id="journal" class="letters">
+    <h3>Letters from the house</h3>
+    <p>New pressings, before anyone else.</p>
+    <form id="letters">
+      <input type="email" required placeholder="Email">
+      <button type="submit">→</button>
+    </form>
+    <p id="thanks" hidden>Thank you. You are on the list.</p>
+  </section>
+
+  <footer class="foot">© 2026 BASALTE · A concept house. Names and prices are for demonstration.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
