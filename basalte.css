@@ -36,9 +36,9 @@ em{font-family:var(--it);font-style:italic;font-weight:340;font-variation-settin
 
 /* selection: the niche's own light grows (a brighter copy of the photo seen through a soft
    ellipse); the rest of the wall settles. Nothing is drawn, so no edge of light anywhere. */
-#glow{pointer-events:none;opacity:0;filter:brightness(1.42) saturate(1.14) contrast(1.04);transition:opacity .7s var(--ease),--cx .7s var(--ease),--cy .7s var(--ease),--rx .7s var(--ease),--ry .7s var(--ease);
+#glow{pointer-events:none;opacity:0;filter:brightness(1.42) saturate(1.14) contrast(1.04);transition:opacity .7s var(--ease);will-change:opacity;
  -webkit-mask-image:radial-gradient(var(--rx) var(--ry) at var(--cx) var(--cy),#000 0,#000 45%,transparent 100%);mask-image:radial-gradient(var(--rx) var(--ry) at var(--cx) var(--cy),#000 0,#000 45%,transparent 100%)}
-#dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:#050406;transition:opacity .8s var(--ease),--cx .7s var(--ease),--cy .7s var(--ease),--rx .7s var(--ease),--ry .7s var(--ease);
+#dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:#050406;transition:opacity .8s var(--ease);will-change:opacity;
  -webkit-mask-image:radial-gradient(calc(var(--rx) * 2.1) calc(var(--ry) * 1.35) at var(--cx) var(--cy),transparent 0,transparent 40%,#000 100%);mask-image:radial-gradient(calc(var(--rx) * 2.1) calc(var(--ry) * 1.35) at var(--cx) var(--cy),transparent 0,transparent 40%,#000 100%)}
 .lit #glow{opacity:1}
 .lit #dim{opacity:.42}
@@ -70,7 +70,7 @@ em{font-family:var(--it);font-style:italic;font-weight:340;font-variation-settin
 .page>.foot{pointer-events:auto}
 .hero{position:relative;z-index:2;height:100vh;height:100svh;pointer-events:none}
 .hero>*{pointer-events:auto}
-.hero{opacity:var(--hero-k,1)}
+.hero{opacity:var(--hero-k,1);will-change:opacity}
 .intro{position:absolute;left:var(--edge);bottom:clamp(30px,7vh,84px);max-width:34rem;transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .intro h1{margin-top:16px;font-size:clamp(34px,3.6vw,64px);line-height:1.02;letter-spacing:-.005em}
 .intro .lede{margin-top:14px;color:var(--muted);font-size:14px}
@@ -191,4 +191,5 @@ em{font-family:var(--it);font-style:italic;font-weight:340;font-variation-settin
  .foot-links{gap:6px 20px}
  .toast{top:84px;font-size:12px}
 }
+@media (hover:none),(max-width:760px){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,rgba(30,26,30,.94),rgba(14,12,15,.96))}.bag{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(16,14,17,.98)}.toast{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,19,22,.95)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}html{scroll-behavior:auto}}

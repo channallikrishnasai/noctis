@@ -395,15 +395,21 @@
   if (current >= 0 && e.key === 'ArrowLeft') step(-1);
  });
  /* the footer slides up over the wall: the title and the hint step aside so they never sit on a bottle */
+ let footH = 1;
+ const measureFoot = () => { footH = Math.max(1, ($('foot').offsetHeight || 300) * .55); };
  const fade = () => {
-  const k = Math.max(0, 1 - scrollY / Math.max(1, ($('foot').offsetHeight || 300) * .55));
-  document.documentElement.style.setProperty('--hero-k', k.toFixed(3));
-  $('masthead').classList.toggle('solid', scrollY > innerHeight * .6);
+  const k = Math.max(0, 1 - scrollY / footH);
+  hero.style.setProperty('--hero-k', k.toFixed(3));   // on the hero only: setting it on <html> restyled the whole page per scroll
+  masthead.classList.toggle('solid', scrollY > innerHeight * .6);
+  fadeQueued = false;
  };
- addEventListener('scroll', fade, {passive: true});
+ const hero = document.querySelector('.hero'), masthead = $('masthead');
+ let fadeQueued = false;
+ measureFoot();
+ addEventListener('scroll', () => { if (!fadeQueued) { fadeQueued = true; requestAnimationFrame(fade); } }, {passive: true});
  fade();
  let rt;
- addEventListener('resize', () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(layout); });
+ addEventListener('resize', () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { layout(); measureFoot(); }); });
 
  layout();
  renderBag();
